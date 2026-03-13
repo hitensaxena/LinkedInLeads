@@ -1,75 +1,76 @@
 # LeadPilot
 
-LeadPilot is a Next.js starter for Gemini-assisted lead research and outreach workflows. It is designed as a foundation you can extend into a fuller sales workspace:
+LeadPilot is a Next.js workspace for AI-assisted lead discovery, evidence-based outreach drafting, and controlled send orchestration.
 
-- define your market and ideal customer profile
-- generate prospect suggestions with Gemini
-- save leads locally
-- draft personalized outreach messages for review
+## What changed in this version
 
-## Important note
+- campaign builder for ICP, post signals, exclusions, and send policy
+- operator-reviewed discovery queue for LinkedIn-style candidate intake
+- evidence-backed lead records with public-web contact candidates
+- Gemini-powered drafting tied to stored lead and post evidence
+- Gmail-oriented send scheduler, reply sync, suppression, and audit trail
+- Supabase-backed persistence with single-operator auth
 
-This starter does **not** log into LinkedIn, scrape LinkedIn pages, or automate actions on a personal LinkedIn account. Instead, it creates a clean application boundary where you can later plug in compliant data sources, imports, enrichment services, and human-reviewed sending flows.
+## Architecture
 
-## Tech stack
+The app now models the workflow around:
 
-- Next.js App Router
-- TypeScript
-- File-backed JSON storage for local prototyping
-- Gemini REST API integration via `fetch`
+- `workspace`, `member`
+- `campaign`, `discovery_run`, `discovery_candidate`
+- `lead`, `lead_signal`, `contact_candidate`
+- `message_draft`
+- `outreach_sequence`, `scheduled_send`, `send_attempt`, `reply_event`
+- `gmail_connection`, `suppression_entry`, `audit_event`
 
-## Project structure
-
-```text
-app/
-  actions.ts            Server actions for lead generation and drafting
-  page.tsx              Main dashboard
-components/
-  find-leads-form.tsx   Lead search brief form
-  lead-card.tsx         Lead review and drafting card
-lib/
-  file-db.ts            JSON file helpers
-  gemini.ts             Gemini API client
-  leads.ts              Lead persistence helpers
-data/
-  leads.json            Local prototype data store
-```
+The app now expects Supabase for both auth and durable data. The seed data in [data/workspace-state.json](/Users/hitensaxena/Emailer/data/workspace-state.json) is only used to bootstrap a fresh workspace after the first sign-in.
 
 ## Setup
 
-1. Install Node.js 20 or newer.
-2. Install dependencies:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Copy the environment template:
+2. Copy env vars:
 
 ```bash
 cp .env.example .env.local
 ```
 
-4. Add your Gemini API key to `.env.local`.
-5. Start the development server:
+3. Add the required credentials:
+
+- Gemini API key for live drafting/discovery generation
+- Supabase URL, anon key, and service role key for auth + database access
+- Google OAuth credentials for future Gmail API wiring
+
+4. Run the schema in your Supabase project:
+
+```sql
+-- paste supabase/schema.sql into the SQL editor and run it
+```
+
+5. Start the app:
 
 ```bash
 npm run dev
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000).
+6. Open [http://localhost:3000](http://localhost:3000)
+7. Create or sign into the operator account on `/login`
+8. Bootstrap the workspace from the first-run screen
 
-## Environment variables
+## API surfaces
 
-```bash
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.0-flash
-```
+- `POST /api/discovery/run`
+- `POST /api/discovery/review`
+- `POST /api/drafts/generate`
+- `POST /api/campaigns/approve`
+- `POST /api/outreach/scheduler`
 
-## Suggested next steps
+These routes are now session-protected and workspace-scoped.
 
-- add authentication
-- switch from JSON file storage to PostgreSQL or SQLite
-- add CSV import for exported lead lists
-- add human approval before any outbound sending
-- connect a compliant email provider or CRM for outreach logging
+## Notes
+
+- The Gmail connection and send engine are still mocked in this build so the workflow can be exercised safely while auth/data are real.
+- Discovery still uses an operator-reviewed agent pattern. Candidate generation is Gemini/fallback-driven and not unattended LinkedIn crawling.

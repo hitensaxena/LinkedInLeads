@@ -1,72 +1,193 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+
 import { revalidatePath } from "next/cache";
 
-import { draftOutreach, researchLeads } from "@/lib/gemini";
-import { getLeadById, saveGeneratedLeads, updateLead } from "@/lib/leads";
-import type { LeadSearchInput } from "@/types/leads";
+import { requireActorContext } from "@/lib/auth";
+import { startDiscoveryAgentRun } from "@/lib/discovery-agent";
+import { generateDraftFromEvidence } from "@/lib/gemini";
+import {
+  approveCandidateToLead,
+  appendAuditEvent,
+  createCampaign,
+  getWorkspaceState,
+  rejectCandidate,
+  saveDraft,
+  updateCampaignApproval,
+  updateGmailConnection
+} from "@/lib/repository";
+import { runMockGmailScheduler, scheduleApprovedCampaign, syncMockReplies } from "@/lib/outreach";
+import type { CampaignInput } from "@/types/domain";
 
-export async function findLeadsAction(formData: FormData) {
-  const input: LeadSearchInput = {
-    market: String(formData.get("market") ?? ""),
+function splitCSV(value: FormDataEntryValue | null) {
+  return String(value ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+export async function createCampaignAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const input: CampaignInput = {
+    name: String(formData.get("name") ?? ""),
     offer: String(formData.get("offer") ?? ""),
-    idealCustomerProfile: String(formData.get("idealCustomerProfile") ?? ""),
     geography: String(formData.get("geography") ?? ""),
-    extraContext: String(formData.get("extraContext") ?? "")
+    icpSummary: String(formData.get("icpSummary") ?? ""),
+    keywords: splitCSV(formData.get("keywords")),
+    negativeKeywords: splitCSV(formData.get("negativeKeywords")),
+    personSignals: splitCSV(formData.get("personSignals")),
+    companySignals: splitCSV(formData.get("companySignals")),
+    postSignals: splitCSV(formData.get("postSignals")),
+    messagingStrategy: String(formData.get("messagingStrategy") ?? ""),
+    sendPolicy: {
+      dailyCap: Number(formData.get("dailyCap") ?? 20),
+      hourlyCap: Number(formData.get("hourlyCap") ?? 5),
+      minDelayMinutes: Number(formData.get("minDelayMinutes") ?? 20),
+      allowedWindowStart: String(formData.get("allowedWindowStart") ?? "09:00"),
+      allowedWindowEnd: String(formData.get("allowedWindowEnd") ?? "17:30"),
+      stopOnReply: String(formData.get("stopOnReply") ?? "on") === "on",
+      bounceRateThreshold: Number(formData.get("bounceRateThreshold") ?? 5)
+    }
   };
 
-  const result = await researchLeads(input);
-  await saveGeneratedLeads(result.leads);
+  await createCampaign(actor, input);
   revalidatePath("/");
 }
 
-export async function draftMessageAction(formData: FormData) {
-  const leadId = String(formData.get("leadId") ?? "");
-  const offer = String(formData.get("offer") ?? "");
-  const tone = String(formData.get("tone") ?? "Warm and direct");
-  const callToAction = String(
-    formData.get("callToAction") ?? "Open to a quick chat next week?"
-  );
+export async function startDiscoveryRunAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  const state = await getWorkspaceState(actor);
+  const campaign = state.campaigns.find((item) => item.id === campaignId);
 
-  const lead = await getLeadById(leadId);
+  if (!campaign) {
+    throw new Error("Campaign not found.");
+  }
+
+  await startDiscoveryAgentRun(actor, campaign);
+  revalidatePath("/");
+}
+
+export async function reviewCandidateAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const candidateId = String(formData.get("candidateId") ?? "");
+  const decision = String(formData.get("decision") ?? "");
+
+  if (decision === "approve") {
+    await approveCandidateToLead(actor, candidateId);
+  } else if (decision === "reject") {
+    await rejectCandidate(actor, candidateId);
+  } else {
+    throw new Error("Invalid review decision.");
+  }
+
+  revalidatePath("/");
+}
+
+export async function generateDraftAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const leadId = String(formData.get("leadId") ?? "");
+  const state = await getWorkspaceState(actor);
+  const lead = state.leads.find((item) => item.id === leadId);
 
   if (!lead) {
     throw new Error("Lead not found.");
   }
 
-  const draft = await draftOutreach({
+  const campaign = state.campaigns.find((item) => item.id === lead.campaignId);
+  if (!campaign) {
+    throw new Error("Campaign not found.");
+  }
+
+  const signals = state.leadSignals.filter((item) => item.leadId === leadId);
+  const contacts = state.contactCandidates.filter((item) => item.leadId === leadId);
+  const version =
+    state.messageDrafts
+      .filter((item) => item.leadId === leadId)
+      .reduce((highest, draft) => Math.max(highest, draft.version), 0) + 1;
+
+  const draft = await generateDraftFromEvidence({
+    campaign,
     lead,
-    offer,
-    tone,
-    callToAction
+    signals,
+    contacts,
+    version
   });
 
-  await updateLead({
-    ...lead,
-    status: "drafted",
-    lastContactDraft: `${draft.subject}\n\n${draft.message}`
-  });
-
+  await saveDraft(actor, draft);
   revalidatePath("/");
 }
 
-export async function updateLeadStatusAction(formData: FormData) {
-  const leadId = String(formData.get("leadId") ?? "");
-  const status = String(formData.get("status") ?? "");
-  const lead = await getLeadById(leadId);
+export async function approveCampaignSampleAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await updateCampaignApproval(actor, campaignId, "sample_approved");
+  revalidatePath("/");
+}
 
-  if (!lead) {
-    throw new Error("Lead not found.");
+export async function launchCampaignAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  const state = await getWorkspaceState(actor);
+  const campaign = state.campaigns.find((item) => item.id === campaignId);
+
+  if (!campaign) {
+    throw new Error("Campaign not found.");
   }
 
-  if (!["new", "saved", "drafted", "contacted"].includes(status)) {
-    throw new Error("Invalid status.");
-  }
+  const activatedCampaign = await updateCampaignApproval(actor, campaignId, "active");
+  await scheduleApprovedCampaign(actor, activatedCampaign);
+  revalidatePath("/");
+}
 
-  await updateLead({
-    ...lead,
-    status: status as "new" | "saved" | "drafted" | "contacted"
+export async function pauseCampaignAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await updateCampaignApproval(actor, campaignId, "paused");
+  revalidatePath("/");
+}
+
+export async function emergencyStopCampaignAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await updateCampaignApproval(actor, campaignId, "emergency_stopped");
+  revalidatePath("/");
+}
+
+export async function runSchedulerAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await runMockGmailScheduler(actor, campaignId);
+  revalidatePath("/");
+}
+
+export async function syncRepliesAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await syncMockReplies(actor, campaignId);
+  revalidatePath("/");
+}
+
+export async function connectGmailAction() {
+  const actor = await requireActorContext();
+  await updateGmailConnection(actor, actor.memberId, "connected");
+  await appendAuditEvent(actor, {
+    actorMemberId: actor.memberId,
+    eventType: "gmail.mock_connected",
+    detail: "Mock Gmail connection marked connected for development."
   });
+  revalidatePath("/");
+}
 
+export async function seedApiAuditAction(formData: FormData) {
+  const actor = await requireActorContext();
+  const campaignId = String(formData.get("campaignId") ?? "");
+  await appendAuditEvent(actor, {
+    campaignId,
+    actorMemberId: actor.memberId,
+    eventType: "api.endpoint_called",
+    detail: `External endpoint invoked for campaign ${campaignId || "n/a"} (${randomUUID().slice(0, 8)}).`
+  });
   revalidatePath("/");
 }

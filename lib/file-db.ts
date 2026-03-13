@@ -1,27 +1,17 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { Lead } from "@/types/leads";
+import type { WorkspaceState } from "@/types/domain";
 
 const dataDir = path.join(process.cwd(), "data");
-const leadsFile = path.join(dataDir, "leads.json");
+const stateFile = path.join(dataDir, "workspace-state.json");
 
 async function ensureDataDir() {
   await mkdir(dataDir, { recursive: true });
 }
 
-export async function readLeads(): Promise<Lead[]> {
+export async function readSeedWorkspaceState() {
   await ensureDataDir();
-
-  try {
-    const raw = await readFile(leadsFile, "utf8");
-    return JSON.parse(raw) as Lead[];
-  } catch {
-    return [];
-  }
-}
-
-export async function writeLeads(leads: Lead[]) {
-  await ensureDataDir();
-  await writeFile(leadsFile, JSON.stringify(leads, null, 2));
+  const raw = await readFile(stateFile, "utf8");
+  return JSON.parse(raw) as WorkspaceState;
 }

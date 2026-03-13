@@ -1,0 +1,923 @@
+{
+  "workspace": {
+    "id": "ws_001",
+    "name": "LeadPilot Studio",
+    "timezone": "Asia/Kolkata",
+    "createdAt": "2026-03-13T12:00:00.000Z"
+  },
+  "members": [
+    {
+      "id": "mem_001",
+      "workspaceId": "ws_001",
+      "authUserId": "seed-auth-user",
+      "name": "Hiten Saxena",
+      "email": "developerhiten@gmail.com",
+      "role": "admin",
+      "createdAt": "2026-03-13T12:00:00.000Z"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp_001",
+      "workspaceId": "ws_001",
+      "ownerMemberId": "mem_001",
+      "name": "Founders talking growth pain",
+      "offer": "Done-for-you outbound lead generation",
+      "geography": "US, UK, India",
+      "icpSummary": "Founders and heads of growth at B2B SaaS companies with 5-100 employees that are actively discussing pipeline, hiring, or outbound problems.",
+      "keywords": [
+        "outbound",
+        "pipeline",
+        "lead gen",
+        "sales ops"
+      ],
+      "negativeKeywords": [
+        "job seeker",
+        "student",
+        "intern"
+      ],
+      "personSignals": [
+        "founder",
+        "head of growth",
+        "gtm leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "5-100 employees",
+        "hiring"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target",
+        "process friction"
+      ],
+      "messagingStrategy": "Short, credible, insight-led notes that reference the post and suggest one useful next step.",
+      "discoveryMode": "operator_review",
+      "approvalState": "emergency_stopped",
+      "sendPolicy": {
+        "dailyCap": 20,
+        "hourlyCap": 5,
+        "minDelayMinutes": 20,
+        "allowedWindowStart": "09:00",
+        "allowedWindowEnd": "17:30",
+        "stopOnReply": true,
+        "bounceRateThreshold": 5
+      },
+      "createdAt": "2026-03-13T12:00:00.000Z",
+      "updatedAt": "2026-03-13T14:15:20.025Z",
+      "sampleApprovedAt": "2026-03-13T14:15:15.542Z",
+      "sampleApprovedBy": "mem_001"
+    }
+  ],
+  "discoveryRuns": [
+    {
+      "id": "214bde74-cd87-4c25-83e8-64cc65de11e8",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "outbound pipeline lead gen sales ops pain point mention growth target US, UK, India",
+      "summary": "Operator-reviewed candidate batch generated from the current campaign rules.",
+      "createdAt": "2026-03-13T14:15:12.642Z",
+      "updatedAt": "2026-03-13T14:15:12.642Z"
+    },
+    {
+      "id": "3b72d0d1-d1e7-46d6-b5cf-61ba1181c37c",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "outbound pipeline lead gen sales ops pain point mention growth target US, UK, India",
+      "summary": "Operator-reviewed candidate batch generated from the current campaign rules.",
+      "createdAt": "2026-03-13T14:15:09.728Z",
+      "updatedAt": "2026-03-13T14:15:09.728Z"
+    },
+    {
+      "id": "aeda62ce-c84a-4cfe-baed-43151b3e9d6b",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "outbound pipeline lead gen sales ops pain point mention growth target US, UK, India",
+      "summary": "Operator-reviewed candidate batch generated from the current campaign rules.",
+      "createdAt": "2026-03-13T14:15:08.176Z",
+      "updatedAt": "2026-03-13T14:15:08.176Z"
+    },
+    {
+      "id": "8836a884-3391-411d-b964-93bf5661c6fb",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "outbound pipeline lead gen sales ops pain point mention growth target US, UK, India",
+      "summary": "Operator-reviewed candidate batch generated from the current campaign rules.",
+      "createdAt": "2026-03-13T14:15:06.755Z",
+      "updatedAt": "2026-03-13T14:15:06.755Z"
+    },
+    {
+      "id": "2d350e8b-0328-448c-8494-0abe0c261fc0",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "outbound pipeline lead gen sales ops pain point mention growth target US, UK, India",
+      "summary": "Operator-reviewed candidate batch generated from the current campaign rules.",
+      "createdAt": "2026-03-13T14:15:02.503Z",
+      "updatedAt": "2026-03-13T14:15:02.503Z"
+    },
+    {
+      "id": "run_001",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "status": "review_required",
+      "source": "browser_agent",
+      "searchQuery": "site:linkedin.com/posts founder outbound pipeline pain",
+      "summary": "Captured 2 post-based candidates requiring operator review before lead creation.",
+      "createdAt": "2026-03-13T12:10:00.000Z",
+      "updatedAt": "2026-03-13T12:10:00.000Z"
+    }
+  ],
+  "discoveryCandidates": [
+    {
+      "id": "53bba8f4-b797-45f5-9ac1-cd165aced651",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "214bde74-cd87-4c25-83e8-64cc65de11e8",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "postSnippet": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "confidence": 84,
+      "summary": "Founder calling out inconsistent outbound execution.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "growth stage"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "jordan@parcelflow.example.com"
+      ],
+      "status": "approved",
+      "createdAt": "2026-03-13T14:15:12.751Z",
+      "updatedAt": "2026-03-13T14:15:27.859Z"
+    },
+    {
+      "id": "77e234f9-f935-4a11-9ead-403d4d0b972e",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "214bde74-cd87-4c25-83e8-64cc65de11e8",
+      "fullName": "Naomi Briggs",
+      "title": "Head of Growth",
+      "company": "Signal Harbor",
+      "location": "Toronto, CA",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/naomi-briggs-signal-harbor/",
+      "companyWebsite": "https://signalharbor.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-naomi",
+      "postSnippet": "Trying to scale SDR output without losing relevance. We need better targeting and sequencing.",
+      "confidence": 80,
+      "summary": "Growth leader discussing targeting and sequencing quality.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "process friction",
+        "team growth"
+      ],
+      "publicContactHints": [
+        "naomi@signalharbor.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:12.751Z",
+      "updatedAt": "2026-03-13T14:15:12.751Z"
+    },
+    {
+      "id": "19946d55-2948-4b47-878d-6669c8f5e08c",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "214bde74-cd87-4c25-83e8-64cc65de11e8",
+      "fullName": "Arjun Mehta",
+      "title": "VP Revenue",
+      "company": "LoopStack",
+      "location": "Bengaluru, IN",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/arjun-mehta-loopstack/",
+      "companyWebsite": "https://loopstack.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-arjun",
+      "postSnippet": "We are testing outbound again after relying on inbound too heavily. Looking for repeatable prospecting signals.",
+      "confidence": 77,
+      "summary": "Revenue leader re-opening outbound and looking for repeatable signals.",
+      "personSignals": [
+        "revenue leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "scale-up"
+      ],
+      "postSignals": [
+        "intent to buy/change",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "arjun@loopstack.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:12.751Z",
+      "updatedAt": "2026-03-13T14:15:12.751Z"
+    },
+    {
+      "id": "274591e8-16bc-4515-8367-b25d1427efe7",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "3b72d0d1-d1e7-46d6-b5cf-61ba1181c37c",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "postSnippet": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "confidence": 84,
+      "summary": "Founder calling out inconsistent outbound execution.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "growth stage"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "jordan@parcelflow.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:09.833Z",
+      "updatedAt": "2026-03-13T14:15:09.833Z"
+    },
+    {
+      "id": "ece96653-ebc3-49d6-8534-2f54d06a6dbf",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "3b72d0d1-d1e7-46d6-b5cf-61ba1181c37c",
+      "fullName": "Naomi Briggs",
+      "title": "Head of Growth",
+      "company": "Signal Harbor",
+      "location": "Toronto, CA",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/naomi-briggs-signal-harbor/",
+      "companyWebsite": "https://signalharbor.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-naomi",
+      "postSnippet": "Trying to scale SDR output without losing relevance. We need better targeting and sequencing.",
+      "confidence": 80,
+      "summary": "Growth leader discussing targeting and sequencing quality.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "process friction",
+        "team growth"
+      ],
+      "publicContactHints": [
+        "naomi@signalharbor.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:09.833Z",
+      "updatedAt": "2026-03-13T14:15:09.833Z"
+    },
+    {
+      "id": "fb630243-defa-4599-9e36-3b34f36a77f4",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "3b72d0d1-d1e7-46d6-b5cf-61ba1181c37c",
+      "fullName": "Arjun Mehta",
+      "title": "VP Revenue",
+      "company": "LoopStack",
+      "location": "Bengaluru, IN",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/arjun-mehta-loopstack/",
+      "companyWebsite": "https://loopstack.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-arjun",
+      "postSnippet": "We are testing outbound again after relying on inbound too heavily. Looking for repeatable prospecting signals.",
+      "confidence": 77,
+      "summary": "Revenue leader re-opening outbound and looking for repeatable signals.",
+      "personSignals": [
+        "revenue leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "scale-up"
+      ],
+      "postSignals": [
+        "intent to buy/change",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "arjun@loopstack.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:09.833Z",
+      "updatedAt": "2026-03-13T14:15:09.833Z"
+    },
+    {
+      "id": "efad7fc9-2a9a-4d1a-be7f-9df9babd1691",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "aeda62ce-c84a-4cfe-baed-43151b3e9d6b",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "postSnippet": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "confidence": 84,
+      "summary": "Founder calling out inconsistent outbound execution.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "growth stage"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "jordan@parcelflow.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:08.272Z",
+      "updatedAt": "2026-03-13T14:15:08.272Z"
+    },
+    {
+      "id": "7a81571c-890f-437f-988d-bcf3d8dba8ca",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "aeda62ce-c84a-4cfe-baed-43151b3e9d6b",
+      "fullName": "Naomi Briggs",
+      "title": "Head of Growth",
+      "company": "Signal Harbor",
+      "location": "Toronto, CA",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/naomi-briggs-signal-harbor/",
+      "companyWebsite": "https://signalharbor.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-naomi",
+      "postSnippet": "Trying to scale SDR output without losing relevance. We need better targeting and sequencing.",
+      "confidence": 80,
+      "summary": "Growth leader discussing targeting and sequencing quality.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "process friction",
+        "team growth"
+      ],
+      "publicContactHints": [
+        "naomi@signalharbor.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:08.272Z",
+      "updatedAt": "2026-03-13T14:15:08.272Z"
+    },
+    {
+      "id": "b4937d83-deae-4e4d-9fd7-5154ac356dd3",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "aeda62ce-c84a-4cfe-baed-43151b3e9d6b",
+      "fullName": "Arjun Mehta",
+      "title": "VP Revenue",
+      "company": "LoopStack",
+      "location": "Bengaluru, IN",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/arjun-mehta-loopstack/",
+      "companyWebsite": "https://loopstack.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-arjun",
+      "postSnippet": "We are testing outbound again after relying on inbound too heavily. Looking for repeatable prospecting signals.",
+      "confidence": 77,
+      "summary": "Revenue leader re-opening outbound and looking for repeatable signals.",
+      "personSignals": [
+        "revenue leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "scale-up"
+      ],
+      "postSignals": [
+        "intent to buy/change",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "arjun@loopstack.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:08.272Z",
+      "updatedAt": "2026-03-13T14:15:08.272Z"
+    },
+    {
+      "id": "889706fd-93ed-4c24-84d3-fdb7c971a7bf",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "8836a884-3391-411d-b964-93bf5661c6fb",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "postSnippet": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "confidence": 84,
+      "summary": "Founder calling out inconsistent outbound execution.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "growth stage"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "jordan@parcelflow.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:06.863Z",
+      "updatedAt": "2026-03-13T14:15:06.863Z"
+    },
+    {
+      "id": "f5b243f6-bc65-4ce4-956e-ddae52387d8a",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "8836a884-3391-411d-b964-93bf5661c6fb",
+      "fullName": "Naomi Briggs",
+      "title": "Head of Growth",
+      "company": "Signal Harbor",
+      "location": "Toronto, CA",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/naomi-briggs-signal-harbor/",
+      "companyWebsite": "https://signalharbor.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-naomi",
+      "postSnippet": "Trying to scale SDR output without losing relevance. We need better targeting and sequencing.",
+      "confidence": 80,
+      "summary": "Growth leader discussing targeting and sequencing quality.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "process friction",
+        "team growth"
+      ],
+      "publicContactHints": [
+        "naomi@signalharbor.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:06.863Z",
+      "updatedAt": "2026-03-13T14:15:06.863Z"
+    },
+    {
+      "id": "42ae5e55-3122-4ebd-ad83-84c0312834c0",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "8836a884-3391-411d-b964-93bf5661c6fb",
+      "fullName": "Arjun Mehta",
+      "title": "VP Revenue",
+      "company": "LoopStack",
+      "location": "Bengaluru, IN",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/arjun-mehta-loopstack/",
+      "companyWebsite": "https://loopstack.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-arjun",
+      "postSnippet": "We are testing outbound again after relying on inbound too heavily. Looking for repeatable prospecting signals.",
+      "confidence": 77,
+      "summary": "Revenue leader re-opening outbound and looking for repeatable signals.",
+      "personSignals": [
+        "revenue leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "scale-up"
+      ],
+      "postSignals": [
+        "intent to buy/change",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "arjun@loopstack.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:06.863Z",
+      "updatedAt": "2026-03-13T14:15:06.863Z"
+    },
+    {
+      "id": "2b6ad9ae-eb1c-4361-9ad2-ffd154f6fc13",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "2d350e8b-0328-448c-8494-0abe0c261fc0",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "postSnippet": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "confidence": 84,
+      "summary": "Founder calling out inconsistent outbound execution.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "growth stage"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "jordan@parcelflow.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:03.029Z",
+      "updatedAt": "2026-03-13T14:15:03.029Z"
+    },
+    {
+      "id": "cb126993-831e-4155-8f8b-4dee9e615072",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "2d350e8b-0328-448c-8494-0abe0c261fc0",
+      "fullName": "Naomi Briggs",
+      "title": "Head of Growth",
+      "company": "Signal Harbor",
+      "location": "Toronto, CA",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/naomi-briggs-signal-harbor/",
+      "companyWebsite": "https://signalharbor.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-naomi",
+      "postSnippet": "Trying to scale SDR output without losing relevance. We need better targeting and sequencing.",
+      "confidence": 80,
+      "summary": "Growth leader discussing targeting and sequencing quality.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "process friction",
+        "team growth"
+      ],
+      "publicContactHints": [
+        "naomi@signalharbor.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:03.029Z",
+      "updatedAt": "2026-03-13T14:15:03.029Z"
+    },
+    {
+      "id": "844e785d-91de-46b6-b148-a42c0c5023fe",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "2d350e8b-0328-448c-8494-0abe0c261fc0",
+      "fullName": "Arjun Mehta",
+      "title": "VP Revenue",
+      "company": "LoopStack",
+      "location": "Bengaluru, IN",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/arjun-mehta-loopstack/",
+      "companyWebsite": "https://loopstack.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-arjun",
+      "postSnippet": "We are testing outbound again after relying on inbound too heavily. Looking for repeatable prospecting signals.",
+      "confidence": 77,
+      "summary": "Revenue leader re-opening outbound and looking for repeatable signals.",
+      "personSignals": [
+        "revenue leader"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "scale-up"
+      ],
+      "postSignals": [
+        "intent to buy/change",
+        "growth target"
+      ],
+      "publicContactHints": [
+        "arjun@loopstack.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T14:15:03.029Z",
+      "updatedAt": "2026-03-13T14:15:03.029Z"
+    },
+    {
+      "id": "cand_001",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "run_001",
+      "fullName": "Avery Stone",
+      "title": "Founder",
+      "company": "Northline Ops",
+      "location": "Austin, TX",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/avery-stone/",
+      "companyWebsite": "https://northline.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-avery",
+      "postSnippet": "Outbound has become inconsistent as our team grows. Looking for a repeatable system.",
+      "confidence": 82,
+      "summary": "Founder discussing outbound process friction and repeatability.",
+      "personSignals": [
+        "founder"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "team growth"
+      ],
+      "postSignals": [
+        "pain point mention",
+        "process friction"
+      ],
+      "publicContactHints": [
+        "avery@northline.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T12:10:00.000Z",
+      "updatedAt": "2026-03-13T12:10:00.000Z"
+    },
+    {
+      "id": "cand_002",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "discoveryRunId": "run_001",
+      "fullName": "Mina Patel",
+      "title": "Head of Growth",
+      "company": "Riverloop",
+      "location": "London, UK",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/mina-patel/",
+      "companyWebsite": "https://riverloop.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-mina",
+      "postSnippet": "Hiring our first SDRs and trying to avoid a messy top-of-funnel process.",
+      "confidence": 79,
+      "summary": "Growth leader mentioning SDR hiring and outbound process scaling.",
+      "personSignals": [
+        "head of growth"
+      ],
+      "companySignals": [
+        "B2B SaaS",
+        "hiring"
+      ],
+      "postSignals": [
+        "team growth",
+        "process friction"
+      ],
+      "publicContactHints": [
+        "mina@riverloop.example.com"
+      ],
+      "status": "pending",
+      "createdAt": "2026-03-13T12:11:00.000Z",
+      "updatedAt": "2026-03-13T12:11:00.000Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "fullName": "Jordan Lee",
+      "title": "Founder",
+      "company": "ParcelFlow",
+      "location": "New York, NY",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "normalizedLinkedinProfileUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow",
+      "companyWebsite": "https://parcelflow.example.com",
+      "sourcePostUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "fitScore": 84,
+      "status": "approved",
+      "chosenContactMethod": "email",
+      "notes": "Founder calling out inconsistent outbound execution.",
+      "dedupeKey": "https://www.linkedin.com/in/jordan-lee-parcelflow",
+      "createdAt": "2026-03-13T14:15:27.861Z",
+      "updatedAt": "2026-03-13T14:15:27.861Z"
+    }
+  ],
+  "leadSignals": [
+    {
+      "id": "c012e454-f11b-45e4-adae-997f0abb7f91",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "type": "person",
+      "label": "founder",
+      "evidence": "Jordan Lee matched person signal \"founder\".",
+      "sourceUrl": "https://www.linkedin.com/in/jordan-lee-parcelflow/",
+      "confidence": 84
+    },
+    {
+      "id": "b599e64d-9e92-4be5-8325-bba1dbb98fcf",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "type": "company",
+      "label": "B2B SaaS",
+      "evidence": "ParcelFlow matched company signal \"B2B SaaS\".",
+      "sourceUrl": "https://parcelflow.example.com",
+      "confidence": 84
+    },
+    {
+      "id": "e61e9796-ddf3-44bc-8c68-e46fa6b830ea",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "type": "company",
+      "label": "growth stage",
+      "evidence": "ParcelFlow matched company signal \"growth stage\".",
+      "sourceUrl": "https://parcelflow.example.com",
+      "confidence": 84
+    },
+    {
+      "id": "a1071ba3-5278-4772-8248-e5048f25aa5b",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "type": "post",
+      "label": "pain point mention",
+      "evidence": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "sourceUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "confidence": 84
+    },
+    {
+      "id": "ebcb289d-2f40-4fc8-bcf1-b8470cbf081e",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "type": "post",
+      "label": "growth target",
+      "evidence": "We are finally getting traction, but outbound still depends too much on ad hoc founder selling.",
+      "sourceUrl": "https://www.linkedin.com/feed/update/example-jordan",
+      "confidence": 84
+    }
+  ],
+  "contactCandidates": [
+    {
+      "id": "0073673b-eedc-4be1-8640-fd42adb6fe5c",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "method": "email",
+      "value": "jordan@parcelflow.example.com",
+      "source": "https://parcelflow.example.com",
+      "confidence": 79,
+      "verificationStatus": "verified",
+      "selectedForSend": true
+    }
+  ],
+  "messageDrafts": [],
+  "gmailConnections": [
+    {
+      "id": "gmail_001",
+      "workspaceId": "ws_001",
+      "memberId": "mem_001",
+      "email": "developerhiten@gmail.com",
+      "status": "connected",
+      "scopes": [
+        "gmail.send",
+        "gmail.readonly"
+      ],
+      "lastSyncedAt": "2026-03-13T14:15:41.908Z"
+    }
+  ],
+  "outreachSequences": [],
+  "scheduledSends": [],
+  "sendAttempts": [],
+  "replyEvents": [],
+  "suppressionEntries": [],
+  "auditEvents": [
+    {
+      "workspaceId": "ws_001",
+      "actorMemberId": "mem_001",
+      "eventType": "gmail.mock_connected",
+      "detail": "Mock Gmail connection marked connected for development.",
+      "id": "cadd6b43-be92-4ce2-8e17-411d44c82901",
+      "createdAt": "2026-03-13T14:15:41.910Z"
+    },
+    {
+      "id": "55d8cdfd-a031-44ee-b5e5-809fdc098c82",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "leadId": "988802d1-5bf7-4d21-94e9-ab596a414923",
+      "actorMemberId": "mem_001",
+      "eventType": "lead.created_from_review",
+      "detail": "Approved discovery candidate Jordan Lee into a lead.",
+      "createdAt": "2026-03-13T14:15:27.861Z"
+    },
+    {
+      "id": "e75e5188-7dff-4d2c-8bb9-e9c866e52e6f",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.approval_updated",
+      "detail": "Campaign moved to emergency_stopped.",
+      "createdAt": "2026-03-13T14:15:20.025Z"
+    },
+    {
+      "id": "f4f2bff7-05b2-4c93-90f6-dff3f33fa8a4",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.approval_updated",
+      "detail": "Campaign moved to paused.",
+      "createdAt": "2026-03-13T14:15:19.042Z"
+    },
+    {
+      "id": "f6390e77-0788-4a68-bd5e-e942e6c6ca26",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.approval_updated",
+      "detail": "Campaign moved to active.",
+      "createdAt": "2026-03-13T14:15:17.022Z"
+    },
+    {
+      "id": "bd7a4fcd-6ba1-4d2c-912e-487291b19773",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.approval_updated",
+      "detail": "Campaign moved to sample_approved.",
+      "createdAt": "2026-03-13T14:15:15.542Z"
+    },
+    {
+      "id": "2f8cb164-6ae2-4fa2-a5c0-5e03807105dc",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.approval_updated",
+      "detail": "Campaign moved to sample_approved.",
+      "createdAt": "2026-03-13T14:15:14.042Z"
+    },
+    {
+      "id": "9ef46595-fd81-4371-beda-a7c7470ad08b",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "discovery.run_created",
+      "detail": "Discovery run created with 3 candidates.",
+      "createdAt": "2026-03-13T14:15:12.754Z"
+    },
+    {
+      "id": "9b79fc36-5d14-4b30-9934-97b669173353",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "discovery.run_created",
+      "detail": "Discovery run created with 3 candidates.",
+      "createdAt": "2026-03-13T14:15:09.837Z"
+    },
+    {
+      "id": "452ccdeb-6174-4271-a4ba-f568007efad6",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "discovery.run_created",
+      "detail": "Discovery run created with 3 candidates.",
+      "createdAt": "2026-03-13T14:15:08.275Z"
+    },
+    {
+      "id": "e545b1b3-876d-4def-bf0b-345a28241735",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "discovery.run_created",
+      "detail": "Discovery run created with 3 candidates.",
+      "createdAt": "2026-03-13T14:15:06.867Z"
+    },
+    {
+      "id": "4f844f85-d80e-4b64-a370-e3bdc1446940",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "discovery.run_created",
+      "detail": "Discovery run created with 3 candidates.",
+      "createdAt": "2026-03-13T14:15:03.033Z"
+    },
+    {
+      "id": "audit_001",
+      "workspaceId": "ws_001",
+      "campaignId": "camp_001",
+      "actorMemberId": "mem_001",
+      "eventType": "campaign.seeded",
+      "detail": "Seed campaign created for founder/growth discovery workflow.",
+      "createdAt": "2026-03-13T12:00:00.000Z"
+    }
+  ]
+}
