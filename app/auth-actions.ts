@@ -12,12 +12,12 @@ export async function signInAction(formData: FormData) {
   const supabase = await createSupabaseServerAuthClient();
 
   if (!supabase) {
-    throw new Error("Supabase auth is not configured.");
+    redirect("/login?error=auth-not-configured");
   }
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
-    throw new Error(error.message);
+    redirect("/login?error=invalid-login");
   }
 
   redirect("/");
@@ -30,7 +30,7 @@ export async function signUpAction(formData: FormData) {
   const supabase = await createSupabaseServerAuthClient();
 
   if (!supabase) {
-    throw new Error("Supabase auth is not configured.");
+    redirect("/login?error=auth-not-configured");
   }
 
   const { error } = await supabase.auth.signUp({
@@ -44,7 +44,7 @@ export async function signUpAction(formData: FormData) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    redirect("/login?error=signup-failed");
   }
 
   redirect("/");

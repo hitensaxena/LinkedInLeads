@@ -215,7 +215,11 @@ function mapGmailConnection(row: DbRow): GmailConnection {
     email: rowString(row, "email"),
     status: rowString(row, "status") as GmailConnection["status"],
     scopes: rowStringArray(row, "scopes"),
-    lastSyncedAt: rowOptionalString(row, "last_synced_at")
+    lastSyncedAt: rowOptionalString(row, "last_synced_at"),
+    providerAccountId: rowOptionalString(row, "provider_account_id"),
+    tokenExpiresAt: rowOptionalString(row, "token_expiry"),
+    hasRefreshToken: Boolean(rowOptionalString(row, "refresh_token")),
+    historyId: rowOptionalString(row, "history_id")
   };
 }
 
@@ -230,7 +234,8 @@ function mapScheduledSend(row: DbRow): ScheduledSend {
     plannedFor: rowString(row, "planned_for"),
     status: rowString(row, "status") as ScheduledSend["status"],
     provider: rowString(row, "provider") as ScheduledSend["provider"],
-    providerMessageId: rowOptionalString(row, "provider_message_id")
+    providerMessageId: rowOptionalString(row, "provider_message_id"),
+    providerThreadId: rowOptionalString(row, "provider_thread_id")
   };
 }
 
@@ -934,7 +939,8 @@ export async function queueScheduledSend(
     planned_for: scheduledSend.plannedFor,
     status: scheduledSend.status,
     provider: scheduledSend.provider,
-    provider_message_id: scheduledSend.providerMessageId ?? null
+    provider_message_id: scheduledSend.providerMessageId ?? null,
+    provider_thread_id: scheduledSend.providerThreadId ?? null
   });
 
   if (sendError) {
@@ -968,14 +974,13 @@ export async function recordSendAttempt(
   errorReason?: string
 ) {
   const admin = requireAdminClient();
-  const providerMessageId =
-    status === "success" ? `gmail-${send.leadId.slice(0, 8)}-${Date.now()}` : null;
 
   await admin
     .from("scheduled_sends")
     .update({
       status: status === "success" ? "sent" : "blocked",
-      provider_message_id: providerMessageId
+      provider_message_id: send.providerMessageId ?? null,
+      provider_thread_id: send.providerThreadId ?? null
     })
     .eq("id", send.id)
     .eq("workspace_id", actor.workspaceId);
@@ -1062,6 +1067,103 @@ export async function updateGmailConnection(
   }
 
   return mapGmailConnection(data);
+}
+
+export async function getGmailConnectionForMember(actor: ActorContext) {
+  const admin = requireAdminClient();
+  const { data, error } = await admin
+    .from("gmail_connections")
+    .select("*")
+    .eq("member_id", actor.memberId)
+    .eq("workspace_id", actor.workspaceId)
+    .maybeSingle();
+
+  if (error || !data) {
+    throw new Error("Gmail connection not found.");
+  }
+
+  return {
+    ...mapGmailConnection(data),
+    accessToken: rowOptionalString(data, "access_token"),
+    refreshToken: rowOptionalString(data, "refresh_token")
+  };
+}
+
+export async function storeGmailOAuthTokens(
+  actor: ActorContext,
+  input: {
+    email: string;
+    scopes: string[];
+    providerAccountId: string;
+    accessToken: string;
+    refreshToken?: string;
+    tokenExpiresAt: string;
+  }
+) {
+  const admin = requireAdminClient();
+  const { data, error } = await admin
+    .from("gmail_connections")
+    .update({
+      email: input.email,
+      status: "connected",
+      scopes: input.scopes,
+      provider_account_id: input.providerAccountId,
+      access_token: input.accessToken,
+      refresh_token: input.refreshToken ?? undefined,
+      token_expiry: input.tokenExpiresAt,
+      last_synced_at: now()
+    })
+    .eq("member_id", actor.memberId)
+    .eq("workspace_id", actor.workspaceId)
+    .select("*")
+    .single();
+
+  if (error || !data) {
+    throw new Error("Unable to persist Gmail OAuth tokens.");
+  }
+
+  return mapGmailConnection(data);
+}
+
+export async function refreshStoredGmailAccessToken(
+  actor: ActorContext,
+  accessToken: string,
+  tokenExpiresAt: string
+) {
+  const admin = requireAdminClient();
+  const { error } = await admin
+    .from("gmail_connections")
+    .update({
+      access_token: accessToken,
+      token_expiry: tokenExpiresAt,
+      status: "connected",
+      last_synced_at: now()
+    })
+    .eq("member_id", actor.memberId)
+    .eq("workspace_id", actor.workspaceId);
+
+  if (error) {
+    throw new Error("Unable to refresh stored Gmail token.");
+  }
+}
+
+export async function updateGmailHistoryId(
+  actor: ActorContext,
+  historyId: string
+) {
+  const admin = requireAdminClient();
+  const { error } = await admin
+    .from("gmail_connections")
+    .update({
+      history_id: historyId,
+      last_synced_at: now()
+    })
+    .eq("member_id", actor.memberId)
+    .eq("workspace_id", actor.workspaceId);
+
+  if (error) {
+    throw new Error("Unable to update Gmail history id.");
+  }
 }
 
 export async function appendAuditEvent(

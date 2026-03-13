@@ -142,7 +142,12 @@ create table if not exists gmail_connections (
   email text not null,
   status text not null,
   scopes jsonb not null default '[]'::jsonb,
-  last_synced_at timestamptz
+  last_synced_at timestamptz,
+  provider_account_id text,
+  access_token text,
+  refresh_token text,
+  token_expiry timestamptz,
+  history_id text
 );
 
 create table if not exists outreach_sequences (
@@ -165,7 +170,8 @@ create table if not exists scheduled_sends (
   planned_for timestamptz not null,
   status text not null,
   provider text not null,
-  provider_message_id text
+  provider_message_id text,
+  provider_thread_id text
 );
 
 create table if not exists send_attempts (

@@ -184,6 +184,16 @@
   gap: 10px;
 }
 
+.errorBanner {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(127, 29, 29, 0.1);
+  border: 1px solid rgba(127, 29, 29, 0.18);
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
 .section {
   display: grid;
   gap: 16px;

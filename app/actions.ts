@@ -3,10 +3,12 @@
 import { randomUUID } from "node:crypto";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import { requireActorContext } from "@/lib/auth";
 import { startDiscoveryAgentRun } from "@/lib/discovery-agent";
 import { generateDraftFromEvidence } from "@/lib/gemini";
+import { buildGoogleOAuthUrl, isGoogleConfigured } from "@/lib/google";
 import {
   approveCandidateToLead,
   appendAuditEvent,
@@ -171,13 +173,26 @@ export async function syncRepliesAction(formData: FormData) {
 
 export async function connectGmailAction() {
   const actor = await requireActorContext();
-  await updateGmailConnection(actor, actor.memberId, "connected");
-  await appendAuditEvent(actor, {
-    actorMemberId: actor.memberId,
-    eventType: "gmail.mock_connected",
-    detail: "Mock Gmail connection marked connected for development."
-  });
-  revalidatePath("/");
+
+  if (!isGoogleConfigured()) {
+    await updateGmailConnection(actor, actor.memberId, "attention_required");
+    await appendAuditEvent(actor, {
+      actorMemberId: actor.memberId,
+      eventType: "gmail.oauth_missing_config",
+      detail: "Google OAuth is not configured in the local environment."
+    });
+    redirect("/?gmail=missing-config");
+  }
+
+  const stateToken = Buffer.from(
+    JSON.stringify({
+      workspaceId: actor.workspaceId,
+      memberId: actor.memberId,
+      nonce: randomUUID()
+    })
+  ).toString("base64url");
+
+  redirect(buildGoogleOAuthUrl(stateToken));
 }
 
 export async function seedApiAuditAction(formData: FormData) {

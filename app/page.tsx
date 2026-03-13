@@ -32,7 +32,12 @@ function SetupPanel({
   );
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams
+}: {
+  searchParams?: Promise<{ gmail?: string }>;
+}) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const auth = await getAuthState();
 
   if (!auth.configured) {
@@ -79,6 +84,7 @@ export default async function HomePage() {
   const sentCount = state.sendAttempts.filter((item) => item.status === "success").length;
   const replyCount = state.replyEvents.length;
   const dataSource = getAppDataSource();
+  const gmailStatus = resolvedSearchParams?.gmail;
 
   return (
     <main className={styles.page}>
@@ -96,6 +102,11 @@ export default async function HomePage() {
           drafting, and outreach continue to use the same product flow on top of
           durable storage.
         </p>
+        {gmailStatus ? (
+          <div className={styles.errorBanner}>
+            Gmail status: {gmailStatus === "connected" ? "connected successfully" : gmailStatus}
+          </div>
+        ) : null}
 
         <div className={styles.heroGrid}>
           <div className={styles.heroStat}>

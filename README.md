@@ -77,12 +77,14 @@ npm run dev
 - `POST /api/discovery/review`
 - `POST /api/drafts/generate`
 - `POST /api/campaigns/approve`
+- `GET /api/google/callback`
 - `POST /api/outreach/scheduler`
 
 These routes are now session-protected and workspace-scoped.
 
 ## Notes
 
-- The Gmail connection and send engine are still mocked in this build so the workflow can be exercised safely while auth/data are real.
+- The Gmail connection flow is live through Google OAuth when credentials are configured. If OAuth is not configured or no refresh token is stored yet, outreach falls back to the mocked send/sync path so the workspace remains usable in development.
 - Discovery still uses an operator-reviewed agent pattern. Candidate generation is Gemini/fallback-driven and not unattended LinkedIn crawling.
 - The bootstrap script creates or reuses the operator auth user, then ensures the workspace, member record, starter campaign, Gmail placeholder, and audit event exist in Supabase.
+- Gmail OAuth is now wired in the app. Once `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` are configured, the dashboard's Gmail connect button redirects through Google OAuth and stores refresh/access tokens in the workspace Gmail connection record.

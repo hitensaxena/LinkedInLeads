@@ -339,14 +339,20 @@ export function OutreachOpsSection({ state }: { state: WorkspaceState }) {
 
           <div className={styles.smallNote}>
             Scopes: {connection.scopes.join(", ")}. In this dev build the Gmail
-            connection and send engine are mocked, but the workflow mirrors the
-            real orchestration path.
+            connection powers real OAuth/send behavior when configured. If no
+            refresh token is present, the workflow falls back to the mocked send
+            engine.
+          </div>
+
+          <div className={styles.smallNote}>
+            Refresh token: {connection.hasRefreshToken ? "available" : "missing"}
+            {" | "}Last sync: {connection.lastSyncedAt ?? "not synced yet"}
           </div>
 
           <div className={styles.buttonRow}>
             <form action={connectGmailAction}>
               <button className={styles.button} type="submit">
-                Mark Gmail connected
+                {connection.hasRefreshToken ? "Reconnect Gmail" : "Connect Gmail"}
               </button>
             </form>
             {state.campaigns.map((campaign) => (

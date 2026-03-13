@@ -187,9 +187,13 @@ export type GmailConnection = {
   workspaceId: string;
   memberId: string;
   email: string;
-  status: "connected" | "attention_required";
+  status: "connected" | "attention_required" | "error";
   scopes: string[];
   lastSyncedAt?: Timestamp;
+  providerAccountId?: string;
+  tokenExpiresAt?: Timestamp;
+  hasRefreshToken: boolean;
+  historyId?: string;
 };
 
 export type OutreachSequence = {
@@ -215,6 +219,7 @@ export type ScheduledSend = {
   status: ScheduledSendStatus;
   provider: "gmail";
   providerMessageId?: string;
+  providerThreadId?: string;
 };
 
 export type SendAttempt = {

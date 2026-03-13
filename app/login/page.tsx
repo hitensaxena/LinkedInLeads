@@ -3,8 +3,27 @@ import styles from "@/components/panel.module.css";
 import { getAuthState } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
-export default async function LoginPage() {
+function getErrorMessage(code?: string) {
+  switch (code) {
+    case "invalid-login":
+      return "The email or password is incorrect. Double-check the operator credentials and try again.";
+    case "signup-failed":
+      return "Sign-up did not complete. If the account already exists, use the sign-in form instead.";
+    case "auth-not-configured":
+      return "Supabase auth is not configured yet in the local environment.";
+    default:
+      return "";
+  }
+}
+
+export default async function LoginPage({
+  searchParams
+}: {
+  searchParams?: Promise<{ error?: string }>;
+}) {
   const auth = await getAuthState();
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const errorMessage = getErrorMessage(resolvedSearchParams?.error);
 
   if (!auth.configured) {
     return (
@@ -35,6 +54,7 @@ export default async function LoginPage() {
           workspace, or create the first operator account if you are setting up
           the app for the first time.
         </p>
+        {errorMessage ? <div className={styles.errorBanner}>{errorMessage}</div> : null}
       </section>
 
       <section className={styles.layout}>
