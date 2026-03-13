@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lead_001",
+    "fullName": "Avery Stone",
+    "headline": "Founder at Northline Ops",
+    "company": "Northline Ops",
+    "location": "Austin, TX",
+    "linkedinUrl": "https://www.linkedin.com/in/avery-stone/",
+    "website": "https://northline.example.com",
+    "email": "",
+    "fitScore": 82,
+    "status": "saved",
+    "notes": "Potential fit for outbound automation services. Interested in sales process upgrades.",
+    "lastContactDraft": "",
+    "createdAt": "2026-03-13T12:00:00.000Z",
+    "updatedAt": "2026-03-13T12:00:00.000Z"
+  },
+  {
+    "id": "lead_002",
+    "fullName": "Mina Patel",
+    "headline": "Head of Growth at Riverloop",
+    "company": "Riverloop",
+    "location": "London, UK",
+    "linkedinUrl": "https://www.linkedin.com/in/mina-patel/",
+    "website": "https://riverloop.example.com",
+    "email": "",
+    "fitScore": 76,
+    "status": "drafted",
+    "notes": "Strong match for B2B SaaS outbound motion. Mentioned hiring SDRs recently.",
+    "lastContactDraft": "Hi Mina, I noticed Riverloop is scaling growth and thought a lightweight lead ops workflow might help your team move faster. Happy to share a couple ideas tailored to your current outbound setup.",
+    "createdAt": "2026-03-13T12:15:00.000Z",
+    "updatedAt": "2026-03-13T12:25:00.000Z"
+  }
+]
