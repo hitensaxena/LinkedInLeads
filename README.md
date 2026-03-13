@@ -50,15 +50,26 @@ cp .env.example .env.local
 -- paste supabase/schema.sql into the SQL editor and run it
 ```
 
-5. Start the app:
+Or, if you use the Supabase CLI, run the migration in:
+
+```bash
+supabase db push
+```
+
+5. Bootstrap the operator account and starter workspace:
+
+```bash
+npm run supabase:bootstrap -- --email developerhiten@gmail.com --password 'your-strong-password' --name 'Hiten Saxena'
+```
+
+6. Start the app:
 
 ```bash
 npm run dev
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000)
-7. Create or sign into the operator account on `/login`
-8. Bootstrap the workspace from the first-run screen
+7. Open [http://localhost:3000](http://localhost:3000)
+8. Sign into the seeded operator account on `/login`
 
 ## API surfaces
 
@@ -74,3 +85,4 @@ These routes are now session-protected and workspace-scoped.
 
 - The Gmail connection and send engine are still mocked in this build so the workflow can be exercised safely while auth/data are real.
 - Discovery still uses an operator-reviewed agent pattern. Candidate generation is Gemini/fallback-driven and not unattended LinkedIn crawling.
+- The bootstrap script creates or reuses the operator auth user, then ensures the workspace, member record, starter campaign, Gmail placeholder, and audit event exist in Supabase.
